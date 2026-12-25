@@ -1,307 +1,281 @@
-# <img src="https://github.com/TheDudeThatCode/TheDudeThatCode/blob/master/Assets/Hi.gif" width="35" /> Hello From The Backend <img src="https://raw.githubusercontent.com/TheDudeThatCode/TheDudeThatCode/master/Assets/Handshake.gif" width="50" />
+# GenAI Lab: Agentic AI, Hands On
 
-<img src="https://raw.githubusercontent.com/AnuragByteCraft/genai-lab/main/assets/coding.gif" width="40" /> **Anurag Nigam – Technical Architect | Staff Engineer** 🚀  
-*"Designing scalable distributed systems & intelligent backend platforms with GenAI."*
+This repo is a hands-on lab for building **agentic AI systems**: LLM apps that plan, call tools, route work between agents, remember state, pause for a human, and stay inside safety rails.
 
----
-
-<p align="center">
-  <img src="https://media.giphy.com/media/SWoSkN6DxTszqIKEqv/giphy.gif" alt="Coding Animation"/>
-</p>
+It goes step by step, from a single agent to a full multi-node "agentic IDE" backend with checkpoints, time travel debugging and tracing. Everything runs against **local open models** (LM Studio / Ollama, for example `gpt-oss-20b`) through an OpenAI-compatible API, so you don't need a paid API key to try most of it.
 
 ---
 
-## <img src="https://raw.githubusercontent.com/AnuragByteCraft/genai-lab/main/assets/contact1.gif" width="90" /> Where to Find Me <sup>![Let's Connect](https://img.shields.io/badge/Let%27s_Connect-blue?style=plastic&logo=github)</sup>
+## Agentic AI capabilities at a glance
 
-<br>
-
-<a href="https://www.linkedin.com/in/anigam-tech-lead/"><img src="https://img.shields.io/badge/LinkedIn-Connect-blue?logo=linkedin" height="50"/></a>
-<a href="mailto:anigam1184@gmail.com"><img src="https://img.shields.io/badge/Gmail-Contact-red?logo=gmail" height="50"/></a>
-<a href="https://topmate.io/anurag_bytecraft"><img src="https://img.shields.io/badge/TopMate-Book_Session-black" height="50"/></a>
-<a href="https://medium.com/@anurag_bytecraft"><img src="https://img.shields.io/badge/Medium-Read-black?logo=medium" height="50"/></a>
-<a href="https://stackoverflow.com/users/32068973/anurag-nigam?tab=profile"><img src="https://img.shields.io/badge/Stack_Overflow-Profile-orange?logo=stackoverflow" height="50"/></a>
-
----
-
-## <img src="https://github.com/TheDudeThatCode/TheDudeThatCode/blob/master/Assets/Developer.gif" width="45" /> Engineering Identity <sub>[The Way I Build]</sub> <img src="https://raw.githubusercontent.com/AnuragByteCraft/genai-lab/main/assets/About.gif" width="55" />
-
-<img src="https://raw.githubusercontent.com/AnuragByteCraft/genai-lab/main/assets/keypoint.gif" width="20" /> I am a GenAI-focused Engineering Architect with deep expertise in distributed systems, cloud-native platforms, and AI-driven media     technologies, with strong experience across the BFSI domain as well.
-
-<img src="https://raw.githubusercontent.com/AnuragByteCraft/genai-lab/main/assets/keypoint.gif" width="20" /> I design and scale high-performance backend systems, translating complex business requirements into resilient, secure, and cost-efficient architectures.
-
-<img src="https://raw.githubusercontent.com/AnuragByteCraft/genai-lab/main/assets/keypoint.gif" width="20" /> A patent-pending innovator, I have led and built solutions that have generated multi-million-dollar ($M+) business value, bridging cutting-edge AI capabilities with real-world enterprise impact.
-
-<img src="https://raw.githubusercontent.com/AnuragByteCraft/genai-lab/main/assets/keypoint.gif" width="20" /> Currently deepening expertise in enterprise-grade GenAI systems, focusing on scalable LLM architectures, retrieval-augmented generation, and AI platform engineering.
-
-
+| Capability | What it means | Where to see it |
+|---|---|---|
+| Tool calling | The agent decides when to call Python functions and uses the results | `1_overview`, `2_tools_mcp_rag`, `5_advanced_topics` |
+| Multi-agent routing (handoffs) | A triage agent reads the question and hands it to the right specialist agent | `1_overview/code/demo_basic_openai_sdk_with_triage.py` |
+| Multi-step tool planning | An agent chains tool calls (get today's date, work out the offset, compute a future date) | `today_agent` in the triage demo |
+| ReAct agents | Reason, act, observe loop over tools (square root, RAG lookup) | `react_example_for_exercises.py` |
+| MCP servers | Tools exposed over Model Context Protocol (stdio and streamable HTTP) | `2_tools_mcp_rag/code/*_server.py` |
+| MCP clients | One agent using tools from many MCP servers at once, plus a hosted MCP (Zapier) | `demo_mcp_client.py`, `mcp_zapier_client.py` |
+| Agentic RAG | Retrieval wrapped as a tool, so the agent decides when to search the knowledge base | `rag_server.py`, `nanochat_mcp_server.py`, `rag_agent_langgraph.ipynb` |
+| Stateful graphs | LangGraph `StateGraph` with typed state, nodes, edges and conditional routing | `4_langgraph` |
+| Memory and persistence | Checkpoints per thread (`MemorySaver`, `SqliteSaver`), editing saved state | `checkpoint_example.py`, `checkpoint_update_state.py` |
+| Human in the loop | Static and dynamic interrupts, approve or reject, edit the output, review tool calls before they run | `hitl_*.py`, `*_interrupt*_example.py` |
+| Generator and critic loop | One agent writes, another critiques, loop until good, then a human signs off | `4_langgraph/code/outline_generator_case_study` |
+| Planner and executor | A planner writes a step plan; an executor carries it out with file, lint, search and LSP tools | `5_advanced_topics/case_study2/agentic_ide_backend_enhanced.py` |
+| Crash recovery | Agent "crashes" mid-task and resumes from the last checkpoint on the same thread | `checkpoint_resume_demo.py` |
+| Time travel debugging | List every checkpoint of a run and replay from any step | `time_travel_debugging.py`, `checkpoint_inspector.py` |
+| Guardrails | Keyword filter, PII redaction, rate limit, risk scoring, human approval for risky tools, final safety check | `5_advanced_topics/demo_code/guardrails_demo.py` |
+| Observability | Tracing LLM and RAG calls with LangSmith | `simple_tracing_with_langsmith.py` |
+| Local and multimodal models | Ollama and LM Studio clients, image input with LM Studio | `ollama_client.py`, `lms_image_input.py` |
 
 ---
 
-<img src="https://raw.githubusercontent.com/AnuragByteCraft/genai-lab/main/assets/tech-stack.gif" width="90" align="left" />
+## Architecture
 
-## What I Build With <sub>[Engineering | Platform Stack]</sub> <img src="https://raw.githubusercontent.com/AnuragByteCraft/genai-lab/main/assets/Build.gif" width="120" />
+### The big picture
 
-<br clear="left"/>
-
-<table style="width:100%; border-collapse: collapse;">
-<tr style="background-color: #f6f8fa;">
-<td width="320" style="padding: 12px; vertical-align: middle;"><strong>🔤 Programming Languages</strong></td>
-<td style="padding: 12px;">
-<a href="https://www.java.com" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/java/java-original.svg" alt="java" width="40" height="40"/> </a> &nbsp;&nbsp;&nbsp;
-<a href="https://www.python.org" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" alt="python" width="40" height="40"/> </a> &nbsp;&nbsp;&nbsp;
-<a href="https://www.w3schools.com/cpp/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/cplusplus/cplusplus-original.svg" alt="cplusplus" width="40" height="40"/> </a> &nbsp;&nbsp;&nbsp;
-<a href="https://www.typescriptlang.org/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/typescript/typescript-original.svg" alt="typescript" width="40" height="40"/> </a> &nbsp;&nbsp;&nbsp;
-<a href="https://www.gnu.org/software/bash/" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/gnu_bash/gnu_bash-icon.svg" alt="bash" width="40" height="40"/> </a>
-</td>
-</tr>
-<tr>
-<td style="padding: 12px; vertical-align: middle;"><strong>☁️ Cloud & Infrastructure</strong></td>
-<td style="padding: 12px;">
-<a href="https://aws.amazon.com" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/amazonwebservices/amazonwebservices-original-wordmark.svg" alt="aws" width="40" height="40"/> </a> &nbsp;&nbsp;&nbsp;
-<a href="https://kubernetes.io" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/kubernetes/kubernetes-icon.svg" alt="kubernetes" width="40" height="40"/> </a> &nbsp;&nbsp;&nbsp;
-<a href="https://www.docker.com/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/docker/docker-original-wordmark.svg" alt="docker" width="40" height="40"/> </a> &nbsp;&nbsp;&nbsp;
-<a href="https://www.linux.org/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/linux/linux-original.svg" alt="linux" width="40" height="40"/> </a>
-</td>
-</tr>
-<tr style="background-color: #f6f8fa;">
-<td style="padding: 12px; vertical-align: middle;"><strong>🔧 Backend Frameworks & Messaging</strong></td>
-<td style="padding: 12px;">
-<a href="https://spring.io/" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/springio/springio-icon.svg" alt="spring" width="40" height="40"/> </a> &nbsp;&nbsp;&nbsp;
-<a href="https://fastapi.tiangolo.com/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/fastapi/fastapi-original.svg" alt="fastapi" width="40" height="40"/> </a> &nbsp;&nbsp;&nbsp;
-<a href="https://kafka.apache.org/" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/apache_kafka/apache_kafka-icon.svg" alt="kafka" width="40" height="40"/> </a> &nbsp;&nbsp;&nbsp;
-<a href="https://redis.io" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/redis/redis-original-wordmark.svg" alt="redis" width="40" height="40"/> </a> &nbsp;&nbsp;&nbsp;
-<a href="https://www.nginx.com" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/nginx/nginx-original.svg" alt="nginx" width="40" height="40"/> </a>
-</td>
-</tr>
-<tr>
-<td style="padding: 12px; vertical-align: middle;"><strong>🗄️ Databases & Data Storage</strong></td>
-<td style="padding: 12px;">
-<a href="https://www.mysql.com/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mysql/mysql-original-wordmark.svg" alt="mysql" width="40" height="40"/> </a> &nbsp;&nbsp;&nbsp;
-<a href="https://www.mongodb.com/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mongodb/mongodb-original-wordmark.svg" alt="mongodb" width="40" height="40"/> </a> &nbsp;&nbsp;&nbsp;
-<a href="https://cassandra.apache.org/" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/apache_cassandra/apache_cassandra-icon.svg" alt="cassandra" width="40" height="40"/> </a> &nbsp;&nbsp;&nbsp;
-<a href="https://aws.amazon.com/dynamodb/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/dynamodb/dynamodb-original.svg" alt="dynamodb" width="40" height="40"/> </a> &nbsp;&nbsp;&nbsp;
-<a href="https://www.oracle.com/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/oracle/oracle-original.svg" alt="oracle" width="40" height="40"/> </a> &nbsp;&nbsp;&nbsp;
-<a href="https://www.microsoft.com/en-us/sql-server" target="_blank" rel="noreferrer"> <img src="https://www.svgrepo.com/show/303229/microsoft-sql-server-logo.svg" alt="mssql" width="40" height="40"/> </a>
-</td>  
-</tr>
-<tr style="background-color: #f6f8fa;">
-<td style="padding: 12px; vertical-align: middle;"><strong>🤖 AI/ML & GenAI Frameworks</strong></td>
-<td style="padding: 12px;">
-<a href="https://pytorch.org/" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/pytorch/pytorch-icon.svg" alt="pytorch" width="40" height="40"/> </a> &nbsp;&nbsp;&nbsp;
-<a href="https://www.tensorflow.org" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/tensorflow/tensorflow-icon.svg" alt="tensorflow" width="40" height="40"/> </a> &nbsp;&nbsp;&nbsp;
-<a href="https://www.nvidia.com/" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/nvidia/nvidia-icon.svg" alt="nvidia" width="40" height="40"/> </a> &nbsp;&nbsp;&nbsp;
-<a href="https://opencv.org/" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/opencv/opencv-icon.svg" alt="opencv" width="40" height="40"/> </a> &nbsp;&nbsp;&nbsp;
-<a href="https://pandas.pydata.org/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/2ae2a900d2f041da66e950e4d48052658d850630/icons/pandas/pandas-original.svg" alt="pandas" width="40" height="40"/> </a> &nbsp;&nbsp;&nbsp;
-<a href="https://numpy.org/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/numpy/numpy-original.svg" alt="numpy" width="40" height="40"/> </a>
-</td>
-</tr>
-<tr>
-<td style="padding: 12px; vertical-align: middle;"><strong>🚀 DevOps & CI/CD Pipeline</strong></td>
-<td style="padding: 12px;">
-<a href="https://www.jenkins.io" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/jenkins/jenkins-icon.svg" alt="jenkins" width="40" height="40"/> </a> &nbsp;&nbsp;&nbsp;
-<a href="https://git-scm.com/" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/git-scm/git-scm-icon.svg" alt="git" width="40" height="40"/> </a> &nbsp;&nbsp;&nbsp;
-<a href="https://github.com/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/github/github-original.svg" alt="github" width="40" height="40"/> </a> &nbsp;&nbsp;&nbsp;
-<a href="https://gitlab.com/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/gitlab/gitlab-original.svg" alt="gitlab" width="40" height="40"/> </a> &nbsp;&nbsp;&nbsp;
-<a href="https://maven.apache.org/" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/apache_maven/apache_maven-icon.svg" alt="maven" width="40" height="40"/> </a> &nbsp;&nbsp;&nbsp;
-<a href="https://gradle.org/" target="_blank" rel="noreferrer"> <img src="https://www.finsmes.com/wp-content/uploads/2021/11/gradle.jpg" alt="gradle" width="60" height="60"/> </a>
-</td>
-</tr>
-<tr style="background-color: #f6f8fa;">
-<td style="padding: 12px; vertical-align: middle;"><strong>📊 Monitoring & Observability Tools</strong></td>
-<td style="padding: 12px;">
-<a href="https://prometheus.io/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/prometheus/prometheus-original.svg" alt="prometheus" width="40" height="40"/> </a> &nbsp;&nbsp;&nbsp;
-<a href="https://grafana.com" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/grafana/grafana-icon.svg" alt="grafana" width="40" height="40"/> </a> &nbsp;&nbsp;&nbsp;
-<a href="https://www.elastic.co" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/elastic/elastic-icon.svg" alt="elasticsearch" width="40" height="40"/> </a> &nbsp;&nbsp;&nbsp;
-<a href="https://www.elastic.co/kibana" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/elasticco_kibana/elasticco_kibana-icon.svg" alt="kibana" width="40" height="40"/> </a> &nbsp;&nbsp;&nbsp;
-<a href="https://www.splunk.com/" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/splunk/splunk-icon.svg" alt="splunk" width="40" height="40"/> </a>
-</td>
-</tr>
-<tr>
-<td style="padding: 12px; vertical-align: middle;"><strong>🛠️ Development & Testing Tools</strong></td>
-<td style="padding: 12px;">
-<a href="https://code.visualstudio.com/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/vscode/vscode-original.svg" alt="vscode" width="40" height="40"/> </a> &nbsp;&nbsp;&nbsp;
-<a href="https://www.jetbrains.com/idea/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/intellij/intellij-original.svg" alt="intellij" width="40" height="40"/> </a> &nbsp;&nbsp;&nbsp;
-<a href="https://postman.com" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/getpostman/getpostman-icon.svg" alt="postman" width="40" height="40"/> </a> &nbsp;&nbsp;&nbsp;
-<a href="https://www.sublimetext.com/" target="_blank" rel="noreferrer"> <img src="https://e7.pngegg.com/pngimages/662/600/png-clipart-sublime-text-computer-icons-others-miscellaneous-angle.png" alt="sublime" width="60" height="60"/> </a> &nbsp;&nbsp;&nbsp;
-<a href="https://www.selenium.dev" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/detain/svg-logos/780f25886640cef088af994181646db2f6b1a3f8/svg/selenium-logo.svg" alt="selenium" width="40" height="40"/> </a>
-</td>
-</tr>
-<tr style="background-color: #f6f8fa;">
-<td style="padding: 12px; vertical-align: middle;"><strong>📋 Project Management & Collaboration</strong></td>
-<td style="padding: 12px;">
-<a href="https://www.atlassian.com/software/jira" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/atlassian_jira/atlassian_jira-icon.svg" alt="jira" width="40" height="40"/> </a> &nbsp;&nbsp;&nbsp;
-<a href="https://www.bugzilla.org/" target="_blank" rel="noreferrer"> <img src="https://www.bugzilla.org/assets/img/logo-header.svg" alt="bugzilla" width="40" height="40"/> </a>
-</td>
-</tr>
-</table>
-
----
-
-<img src="https://raw.githubusercontent.com/AnuragByteCraft/genai-lab/main/assets/work1.gif" width="120" align="left" />
-
-## Ideas Brought to Life <sub>[High-Impact Work]</sub> <img src="https://raw.githubusercontent.com/AnuragByteCraft/genai-lab/main/assets/work.gif" width="55" />
-
-<br clear="left"/>
-
-<img src="https://raw.githubusercontent.com/AnuragByteCraft/genai-lab/main/assets/keypoint.gif" width="25" /> 🎬 **Upscale Service (GenAI):** Built a video super-resolution service to upscale legacy content to HD/4K using Python, PyTorch, NumPy, RealBasicVSR, and deep neural networks, enabling media houses like Warner Bros. and Paramount to modernize archived videos.
-
-<img src="https://raw.githubusercontent.com/AnuragByteCraft/genai-lab/main/assets/keypoint.gif" width="25" /> 🎥 **Video Background Removal:** Developed an image & video background removal service using Python, Computer Vision, RVB / FastMask models, contributed a patent-pending optimization, and improved accuracy and performance for production video workflows.
-
-<img src="https://raw.githubusercontent.com/AnuragByteCraft/genai-lab/main/assets/keypoint.gif" width="25" /> 📊 **Data Aggregation Platform:** Designed and built a financial data aggregation platform using Java, real-time data processing, Kafka, and AWS, scraping and normalizing data from multiple banks to provide users with single-view financial access.
-
----
-
-<img src="https://raw.githubusercontent.com/AnuragByteCraft/genai-lab/main/assets/career.gif" width="130" align="left" />
-
-## Career in Commits <sub>[The Road So Far]</sub> <img src="https://raw.githubusercontent.com/AnuragByteCraft/genai-lab/main/assets/timelinewalk.gif" width="65" />
-
-<br>
-<br>
-
-![Career Timeline](https://raw.githubusercontent.com/AnuragByteCraft/genai-lab/main/assets/timeline.gif)
-
-<br clear="left"/>
-
----
-
-<img src="https://raw.githubusercontent.com/AnuragByteCraft/genai-lab/main/assets/Winner.gif" width="120" align="left" />
-
-## Shiny Things I've Earned <sub>[Awards & Recognition]</sub> <img src="https://raw.githubusercontent.com/AnuragByteCraft/genai-lab/main/assets/Badge.gif" width="55" />
-
-<br clear="left"/>
-
-<p align="center">
-  <table align="center" cellpadding="10" cellspacing="0">
-    <tr>
-      <td align="center">
-        <img src="https://raw.githubusercontent.com/AnuragByteCraft/genai-lab/main/assets/Trophy.gif" width="150" />
-      </td>
-      <td align="center">
-        <img src="https://raw.githubusercontent.com/AnuragByteCraft/genai-lab/main/assets/Trophy.gif" width="150" />
-      </td>
-      <td align="center">
-        <img src="https://raw.githubusercontent.com/AnuragByteCraft/genai-lab/main/assets/Trophy.gif" width="150" />
-      </td>
-      <td align="center">
-        <img src="https://raw.githubusercontent.com/AnuragByteCraft/genai-lab/main/assets/Trophy.gif" width="150" />
-      </td>
-      <td align="center">
-        <img src="https://raw.githubusercontent.com/AnuragByteCraft/genai-lab/main/assets/Trophy.gif" width="150" />
-      </td>
-    </tr>
-    <tr>
-      <td align="center">
-        <img src="https://img.shields.io/badge/Innovation-Award-gold?style=flat-square"/>
-      </td>
-      <td align="center">
-        <img src="https://img.shields.io/badge/MVP-Award-silver?style=flat-square"/>
-      </td>
-      <td align="center">
-        <img src="https://img.shields.io/badge/Dream_Team-Award-orange?style=flat-square"/>
-      </td>
-      <td align="center">
-        <img src="https://img.shields.io/badge/Spot-Award-blue?style=flat-square"/>
-      </td>
-      <td align="center">
-        <img src="https://img.shields.io/badge/Excellence-Award-purple?style=flat-square"/>
-      </td>
-    </tr>
-  </table>
-</p>
-
----
-
-<img src="https://raw.githubusercontent.com/AnuragByteCraft/genai-lab/main/assets/Book.gif" width="120" align="left" />
-
-## Education That Shaped Me <sub>[Learning & Credentials]</sub> <img src="https://raw.githubusercontent.com/AnuragByteCraft/genai-lab/main/assets/Graduation_Hat.gif" width="55" />
-
-<br clear="left"/>
-
-<p align="center">
-  <table align="center" cellpadding="10" cellspacing="0">
-    <tr>
-      <td align="center">
-        <img src="https://raw.githubusercontent.com/AnuragByteCraft/genai-lab/main/assets/Certificate.gif" width="150" />
-      </td>
-      <td align="center">
-        <img src="https://raw.githubusercontent.com/AnuragByteCraft/genai-lab/main/assets/Certificate.gif" width="150" />
-      </td>
-      <td align="center">
-        <img src="https://raw.githubusercontent.com/AnuragByteCraft/genai-lab/main/assets/Certificate.gif" width="150" />
-      </td>
-      <td align="center">
-        <img src="https://raw.githubusercontent.com/AnuragByteCraft/genai-lab/main/assets/Certificate.gif" width="150" />
-      </td>
-      <td align="center">
-        <img src="https://raw.githubusercontent.com/AnuragByteCraft/genai-lab/main/assets/Certificate.gif" width="150" />
-      </td>
-    </tr>
-    <tr>
-      <td align="center">
-        <img src="https://img.shields.io/badge/RGPV-CS_Engineering-orange?style=flat-square"/>
-      </td>
-      <td align="center">
-        <img src="https://img.shields.io/badge/IIT_Guwahati-GenAI_&_ML-blue?style=flat-square"/>
-      </td>
-      <td align="center">
-        <img src="https://img.shields.io/badge/IBM-GenAI_Professional-darkblue?style=flat-square"/>
-      </td>
-      <td align="center">
-        <img src="https://img.shields.io/badge/Scaler-Software_Architecture-red?style=flat-square"/>
-      </td>
-      <td align="center">
-        <img src="https://img.shields.io/badge/Envestnet-FTM-green?style=flat-square"/>
-      </td>
-    </tr>
-  </table>
-</p>
-
----
-
-<img src="https://raw.githubusercontent.com/AnuragByteCraft/genai-lab/main/assets/traveller.gif" width="155" align="left" />
-
-## 🐞 Debugging Myself <sup>![Status](https://img.shields.io/badge/status-not_production_ready-orange)</sup> <img src="https://raw.githubusercontent.com/AnuragByteCraft/genai-lab/main/assets/skull.gif" width="50" />
-
-<br clear="left"/>
-
-<p align="center">
-  <strong><em>❝<img src="https://raw.githubusercontent.com/AnuragByteCraft/genai-lab/main/assets/Coffee.gif" width="35" /> Dependency injection: coffee as a singleton❞</em></strong>
-</p>
-
-<div align="center">
-
-```diff
-+@ @ @ @ @ @ @ @ @ @ @ @ @ @ @ @ @ @ @ @ @ @ @ @ @ @ @ @+
-@@       o o                                           @@
-@@       | |                                           @@
-@@      _L_L_                                          @@
-@@   ❮\/__-__\/❯ Programming isn't about what you know @@
-@@   ❮(|~o.o~|)❯  It's about what you can figure out   @@
-@@   ❮/ \`-'/ \❯                                       @@
-@@     _/`U'\_                                         @@
-@@    ( .   . )     .----------------------------.     @@
-@@   / /     \ \    | while( ! (succed=try() ) ) |     @@
-@@    \ |  ,  | /    '----------------------------'    @@
-@@     \|=====|/                                       @@
-@@     |_.^._|                                         @@
-@@     | |"| |                                         @@
-@@     ( ) ( )   Testing leads to failure              @@
-@@     |_| |_|   and failure leads to understanding    @@
-@@ _.-' _j L_ '-._                                     @@
-@@(___.'     '.___)                                    @@
-+@ @ @ @ @ @ @ @ @ @ @ @ @ @ @ @ @ @ @ @ @ @ @ @ @ @ @ @+
+```mermaid
+flowchart LR
+    U[User] --> A[Agent layer<br/>OpenAI Agents SDK / LangChain / LangGraph]
+    A -->|OpenAI-compatible API| M[Local LLM<br/>LM Studio or Ollama]
+    A -->|function tools| T[Python tools<br/>date, math, files, linter, LSP]
+    A -->|MCP stdio / HTTP| S[MCP servers<br/>Math, Weather, RAG, Nanochat, Zapier]
+    S --> R[(Chroma vector store<br/>HuggingFace embeddings)]
+    A --> C[(Checkpoints<br/>MemorySaver / SQLite)]
+    A -.->|traces| L[LangSmith]
+    A -.->|interrupt| H[Human reviewer]
 ```
 
-</div>
+The same idea repeats in every module: an **agent** sits in the middle, talks to a **model** through an OpenAI-compatible endpoint, and reaches the outside world only through **tools** (plain Python functions or MCP servers). LangGraph adds **state, checkpoints and human pauses** around that loop.
+
+### 1. Router pattern: triage agent with handoffs (OpenAI Agents SDK)
+
+```mermaid
+flowchart TD
+    Q[User question] --> TR[Triage Agent]
+    TR -->|handoff| HT[History Tutor]
+    TR -->|handoff| MT[Math Tutor]
+    TR -->|handoff| TD[Today Agent]
+    TR -->|handoff| CD[Coder Agent]
+    TD --> T1[get_todays_date_day_and_time]
+    TD --> T2[get_future_date]
+```
+
+The triage agent has no tools of its own. It only decides who should answer. The Today Agent follows a multi-step plan: read today's date, work out how many days ahead, then call `get_future_date` (several times for a range like "this weekend").
+
+### 2. Tools over MCP
+
+```mermaid
+flowchart LR
+    AG[LangChain agent<br/>create_agent] --> MC[MultiServerMCPClient]
+    MC -->|stdio| MS[Math server<br/>add, multiply]
+    MC -->|streamable HTTP :8000| WS[Weather server<br/>get_weather]
+    MC --> RS[RAG server<br/>rag_tool]
+    MC --> NS[Nanochat server<br/>rag_tool, summarize_tool]
+    RS --> VS[(Chroma)]
+    NS --> VS
+```
+
+Servers are built with `FastMCP` and `@mcp.tool()`. The client loads tools from several servers at once and hands them to one agent, so the agent can answer "what's 3 + 5 x 12" and "what's the weather in Bengaluru" in the same session.
+
+### 3. RAG pipeline
+
+```mermaid
+flowchart LR
+    D[PDFs / code / Markdown] --> L[Loaders<br/>PyPDF, Directory, Generic]
+    L --> SP[Recursive text splitter<br/>code-aware for Python]
+    SP --> E[HuggingFace embeddings]
+    E --> V[(Chroma DB)]
+    Qy[Query] --> RT[Retriever] --> V
+    RT --> P[Prompt template] --> LLM[Local LLM] --> Ans[Answer]
+```
+
+There are three ingest flavours: PDFs (`ingest.py`), source code (`ingest_code.py`) and Markdown/MDX docs with cleanup (`ingest_md.py`). The matching `model*.py` files build the retriever and the RAG chain, and the same `do_rag()` is then exposed as an MCP tool.
+
+### 4. Generator, critic and human (LangGraph case study)
+
+```mermaid
+flowchart TD
+    S([Start]) --> G[Outline generator]
+    G --> C[Outline critic]
+    C -->|needs work| G
+    C -->|good enough| H[Human review]
+    H -->|approved| E([End])
+    H -->|feedback| G
+```
+
+It reads a PowerPoint deck (`UnstructuredPowerPointLoader`), drafts a course outline, has a critic agent score it, loops on revisions, and finally asks a human to approve or give feedback, which goes back into the next draft.
+
+### 5. Agentic IDE backend (capstone)
+
+```mermaid
+flowchart TD
+    S([START]) --> P[Planner node<br/>numbered plan only, no code]
+    P --> X[Executor node<br/>LLM with tools bound]
+    X -->|tool_calls| T[ToolNode]
+    T --> X
+    X -->|no tool calls| E([END])
+    X -. state saved every step .-> DB[(SqliteSaver<br/>agentic_ide.db)]
+```
+
+Executor tools: `read_file`, `write_file`, `list_files`, `run_linter`, `search_codebase`, `lsp_hover`, `lsp_definition`.
+
+Supporting pieces:
+- **CodeContextEngine** scans the workspace and builds an import graph with `networkx`, so `search_codebase` can return related files, not just matching text.
+- **LSPHandler** gives the agent IDE-style "go to definition" and "hover" on symbols.
+- **Checkpoints in SQLite** make the next three demos possible: crash and resume (`checkpoint_resume_demo.py`), replay from any step (`time_travel_debugging.py`), and inspect the history (`checkpoint_inspector.py`).
+
+### 6. Guardrails pipeline
+
+```mermaid
+flowchart LR
+    S([START]) --> K[Keyword filter] --> PI[PII filter<br/>redact email/phone] --> RL[Rate limit] --> RA[Risk assessment] --> AG[Agent]
+    AG -->|low risk tool| TL[Tools]
+    AG -->|high risk tool| HA[Human approval] --> TL
+    AG -->|blocked| BL[Blocked reply]
+    AG -->|final answer| SC[Safety check]
+    TL --> AG
+```
+
+Tools have risk levels: `calculator` is safe (and only allows digits and operators); `send_email` and `delete_user` are high risk and must go through human approval. Each stage can raise the `risk_level` up to `blocked`, which short-circuits the run.
 
 ---
 
-<br>
+## What's in each module
 
-<!--🪳ROACH&🕷️SPIDER--> 
-<p align="left">
-<img src="https://media.giphy.com/media/2fC8cduAc35UIAxHDE/giphy.gif" width="150">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://c.tenor.com/3dgbcMt6Kx4AAAAi/spider-insect.gif" width="40">
- 
-<!--🦶FOOTER--> 
-<img src="https://raw.githubusercontent.com/trinib/trinib/82213791fa9ff58d3ca768ddd6de2489ec23ffca/images/footer.svg" width="100%">
+| Folder | Topic | Highlights |
+|---|---|---|
+| `1_overview/` | Agent basics | First agent with `Agent` + `Runner`, function tools, triage router with 4 specialists, agent with memory, Ollama / LM Studio clients, image input, a first RAG bot |
+| `2_tools_mcp_rag/` | Tools and MCP | FastMCP servers (Math, Weather, RAG, Nanochat), multi-server MCP client, hosted Zapier MCP, ReAct agent, outline creator using repo summaries as a tool |
+| `3_rag/` | Retrieval | PDF, code and Markdown ingestion into Chroma, RAG chains, notebooks on chat history and managing long conversations |
+| `4_langgraph/` | Stateful agents | StateGraph basics, checkpoints, updating saved state, static and dynamic interrupts, 3 HITL patterns, outline generator case study with critic loop |
+| `5_advanced_topics/` | Production concerns | Agentic IDE backend, crash and resume, time travel debugging, LangSmith tracing, guardrails pipeline, agentic RAG in LangGraph |
+| `Demo-Services/` | Side demos | Video frame extraction and quality metrics (NIQE, BRISQUE) for an up-resolution demo |
 
+Each module also has the session slides (PDF) the code goes with.
+
+---
+
+## Technology stack
+
+| Area | Tools (versions from `requirements.txt`) |
+|---|---|
+| Language | Python 3.10+ |
+| Agent frameworks | OpenAI Agents SDK `openai-agents 0.6.1`, LangChain `1.0.5`, LangGraph `1.0.2` |
+| State and memory | `langgraph-checkpoint 3.0.1` (MemorySaver), `langgraph-checkpoint-sqlite` (SqliteSaver) |
+| Tool protocol | `mcp 1.21.0` (FastMCP), `fastmcp 2.13.0.2`, `langchain-mcp-adapters 0.1.12` |
+| Models | Local models through LM Studio (`lmstudio`) or Ollama (`ollama`), OpenAI-compatible client `openai 2.8.1` |
+| RAG | `chromadb 1.3.4`, `langchain-chroma`, `sentence-transformers`, HuggingFace embeddings, `unstructured`, PyPDF |
+| Code intelligence | `networkx` (import graph), Python `ast`, `multilspy` (LSP client), linter |
+| Observability | `langsmith 0.4.41` |
+| Search / extras | `langchain-tavily`, `streamlit` |
+| ML runtime | `torch`, `transformers` |
+
+---
+
+## Getting started
+
+### 1. Set up Python
+
+```bash
+cd genai-lab
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+For the agentic IDE case study there are extra requirements (`requirements.txt` and `requirements1.txt` in that folder):
+
+```bash
+pip install -r 5_advanced_topics/case_study2/requirements.txt
+```
+
+### 2. Start a local model
+
+The code talks to an OpenAI-compatible endpoint. The easiest path:
+
+1. Install **LM Studio**, download a model with good tool calling (the code uses `openai/gpt-oss-20b`), and start the local server. It listens on `http://localhost:1234/v1`.
+2. Or use **Ollama** (`ollama pull gpt-oss:20b`) and point the clients at Ollama's OpenAI-compatible endpoint.
+
+Note: some files have a LAN address hard-coded (for example `BASE_URL = "http://192.168.x.x:1234/v1"` in `agentic_ide_backend_enhanced.py`). Change it to `http://localhost:1234/v1` or wherever your model runs.
+
+From the triage demo notes: tool calling works well on `gpt-oss-20b`; smaller models like `gemma-3-12b` may break with the newer Agents SDK.
+
+### 3. Optional keys
+
+Set these only for the demos that need them:
+
+```bash
+export OPENAI_API_KEY=...        # Agents SDK; any value works for local models, it just silences tracing warnings
+export LANGSMITH_API_KEY=...     # LangSmith tracing demo
+export LANGSMITH_TRACING=true
+export TAVILY_API_KEY=...        # web search tool
+```
+
+The weather MCP server needs an OpenWeatherMap key. Put yours in an environment variable instead of the file.
+
+### 4. Run the demos
+
+Some filenames have spaces (for example `math_server (1).py`), so keep the quotes.
+
+**LangGraph basics, checkpoints and human in the loop** (self-contained, needs the local model only)
+
+```bash
+cd 4_langgraph/code
+python checkpoint_example.py
+python checkpoint_update_state.py
+python static_interrupt_example.py
+python dynamic_interrupts_example.py
+python hitl_approve_reject_pattern.py
+python hitl_edit_state_example.py
+python hitl_review_tool_calls_example.py
+```
+
+**Guardrails**
+
+```bash
+cd 5_advanced_topics/demo_code
+python guardrails_demo.py
+```
+
+It runs a set of test prompts (safe math, PII, high-risk tool calls, blocked keywords) and prints which guardrail fired.
+
+**MCP servers and client**
+
+```bash
+cd 2_tools_mcp_rag/code
+python "weather_server (1).py"      # terminal 1: streamable HTTP on :8000
+python "demo_mcp_client (1).py"     # terminal 2: starts the math server over stdio and uses both
+```
+
+The client starts `math_server.py` by that name, so rename or copy `math_server (1).py` to `math_server.py` first.
+
+**RAG**
+
+```bash
+cd 3_rag/code
+python ingest.py      # build the Chroma DB from your PDFs
+python model.py       # ask questions over them
+```
+
+**Agentic IDE backend (capstone)**
+
+```bash
+cd 5_advanced_topics/case_study2
+python demo_driver.py               # planner + executor run, then checkpoint history
+python checkpoint_resume_demo.py    # simulated crash, then resume on the same thread
+python time_travel_debugging.py     # list checkpoints and replay from a step
+python simple_tracing_with_langsmith.py
+```
+
+**Notebooks:** open the `.ipynb` files in `3_rag/code`, `4_langgraph/code` and `5_advanced_topics/demo_code` with Jupyter or VS Code.
+
+### Known gaps
+
+Many scripts in modules 1, 2, 3 and the outline case study import helpers from a course package that is not in this repo:
+
+- `core.*` (for example `core.config`, `core.utils.print_dict`, `core.session1_foundations.model_code`)
+- `ip_config`
+- `keys.my_keys`
+
+To run those, either add a small `core/` package with those helpers, or change the imports to the local files next to them (for example `from model_code import do_rag`). The LangGraph basics, HITL examples, guardrails demo and the agentic IDE backend don't need it.
